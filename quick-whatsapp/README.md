@@ -2,7 +2,7 @@
 
 ## Description
 Improve your Customer Journey with a WhatsApp Chat Button. Allow your Customer to contact you with whatsapp and allow your customer to share your Site with WhatsApp
-Mit Quick WhatsApp bindet man schnell ein WhatsApp Chat Button ein und man kann ebenfalls einen WhatsApp Share Button einbinden und die Seite über WhatsApp teilen
+Mit Simple Webchat bindet man schnell ein WhatsApp Chat Button ein und man kann ebenfalls einen WhatsApp Share Button einbinden und die Seite über WhatsApp teilen
 
 # New in Simple Webchat V3.5
 NEW: now you can use up to 3 whatsapp group shortcode

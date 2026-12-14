@@ -1,0 +1,10 @@
+.simplewebchat_float{
+	position:fixed;
+	width:60px;
+	height:60px;
+	z-index:995;
+}
+
+.my-float{
+	margin-top:16px;
+}

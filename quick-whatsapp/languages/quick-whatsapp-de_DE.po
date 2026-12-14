@@ -67,7 +67,7 @@ msgstr "Status"
 msgid "Floating Button"
 msgstr "Floating Button"
 
-#: form.php:43 form.php:1204
+#: form.php:62 form.php:1078 form.php:1210
 msgid "WhatsApp Group Link"
 msgstr "WhatsApp-Gruppen-Link"
 
@@ -79,9 +79,9 @@ msgstr "Shortcode"
 msgid "Templates for Button Design"
 msgstr "Vorlagen für das Button-Design"
 
-#: form.php:851
-msgid "Quick WhatsApp Chat Options"
-msgstr "Quick WhatsApp Chat Optionen"
+#: form.php:725
+msgid "Chat Options"
+msgstr "Chat-Optionen"
 
 #: form.php:853
 msgid "Mobile phone number (417611122233)"
@@ -103,9 +103,9 @@ msgstr "Zurücksetzen"
 msgid "Own Chat Greeting-Words"
 msgstr "Eigene Chat-Grußwörter"
 
-#: form.php:885
-msgid "Quick Whatsapp Button Design Settings"
-msgstr "Quick Whatsapp Button Designeinstellungen"
+#: form.php:759
+msgid "Button Design Settings"
+msgstr "Button-Designeinstellungen"
 
 #: form.php:886
 msgid "Choose your Button Design from 4 Styles"
@@ -145,9 +145,9 @@ msgstr "Der Chat ist offline"
 msgid "Chat is online"
 msgstr "Der Chat ist online"
 
-#: form.php:1052
-msgid "Quick Whatsapp Share Functions"
-msgstr "Quick Whatsapp Share Funktionen"
+#: form.php:926
+msgid "Share Functions"
+msgstr "Teilen-Funktionen"
 
 #: form.php:1053
 msgid ""
@@ -233,11 +233,11 @@ msgstr "WhatsApp-Gruppen-ID"
 msgid "Example"
 msgstr "Beispiel"
 
-#: form.php:1224
+#: form.php:1098 form.php:1212
 msgid "WhatsApp Group Link 2"
 msgstr "WhatsApp-Gruppen-Link 2"
 
-#: form.php:1244
+#: form.php:1118 form.php:1214
 msgid "WhatsApp Group Link 3"
 msgstr "WhatsApp-Gruppen-Link 3"
 
@@ -255,21 +255,9 @@ msgstr "Die folgenden Shortcodes sind verfügbar"
 msgid "Chat Button"
 msgstr "Chat-Button"
 
-#: form.php:1336
-msgid "Quick WhatsApp Share Button"
-msgstr "Quick WhatsApp Share Button"
-
-#: form.php:1338
-msgid "Quick WhatsApp Group Link"
-msgstr "Quick WhatsApp Gruppen-Link"
-
-#: form.php:1340
-msgid "Quick WhatsApp Group Link 2"
-msgstr "Quick WhatsApp Gruppen-Link 2"
-
-#: form.php:1342
-msgid "Quick WhatsApp Group Link 3"
-msgstr "Quick WhatsApp Gruppen-Link 3"
+#: form.php:1208
+msgid "WhatsApp Share Button"
+msgstr "WhatsApp-Teilen-Button"
 
 #: form.php:1348
 msgid "Plugin recommendation"
@@ -307,13 +295,33 @@ msgstr "Information"
 msgid "This is the Simple Webchat Plugin for WordPress - created by"
 msgstr "Dies ist das Simple Webchat Plugin für WordPress - erstellt von"
 
-#: simple-webchat.php:38
-msgid ""
-"Please finish installing the Quick Whatsapp plugin. To do this, go to Quick "
-"Whatsapp Administration"
-msgstr ""
-"Bitte beenden Sie die Installation des Quick Whatsapp-Plugins. Gehen Sie "
-"dazu in die schnelle Whatsapp-Verwaltung"
+#: form.php:508
+msgid "Enter an international phone number with 7 to 15 digits, including the country code, e.g. +41 79 123 45 67."
+msgstr "Geben Sie eine internationale Telefonnummer mit 7 bis 15 Ziffern inklusive Ländervorwahl ein, z. B. +41 79 123 45 67."
+
+#: form.php:524
+msgid "Enter a full image URL starting with https:// or http:// without login details."
+msgstr "Geben Sie eine vollständige Bildadresse mit https:// oder http:// ohne Anmeldedaten ein."
+
+#: form.php:533
+msgid "Enter only the WhatsApp group ID. Use up to 80 letters (A-Z, a-z), digits, hyphens or underscores."
+msgstr "Geben Sie nur die WhatsApp-Gruppen-ID ein. Erlaubt sind bis zu 80 Zeichen aus Buchstaben (A-Z, a-z), Ziffern, Bindestrichen und Unterstrichen."
+
+#: form.php:542
+msgid "Choose either on or off for this setting."
+msgstr "Wählen Sie für diese Einstellung «Ein» oder «Aus»."
+
+#: form.php:551
+msgid "Choose one of the four button designs."
+msgstr "Wählen Sie eines der vier Button-Designs."
+
+#: form.php:561
+msgid "Enter both floating button offsets in pixels or percent, e.g. 20px, 5% or 0."
+msgstr "Geben Sie beide Abstände des Floating Buttons in Pixeln oder Prozent ein, z. B. 20px, 5% oder 0."
+
+#: simple-webchat.php:42
+msgid "To finish setting up Simple Webchat, enter your mobile number under Settings → Simple Webchat."
+msgstr "Geben Sie unter Einstellungen → Simple Webchat Ihre Mobilnummer ein, um die Einrichtung abzuschließen."
 
 #: simple-webchat.php:62
 msgid "Please Config your Floating Button"
@@ -328,14 +336,8 @@ msgid "http://www.chefblogger.me"
 msgstr "http://www.chefblogger.me"
 
 #. Description of the plugin/theme
-msgid ""
-"With Simple Webchat you can quickly add a WhatsApp Button into your Website. "
-"Settings for <a href=\"options-general.php?page=QWA_quickwhatsapp\">Quick "
-"WhatsApp Administration</a>"
-msgstr ""
-"Mit Simple Webchat können Sie schnell einen WhatsApp-Button in Ihre Website "
-"einfügen. Einstellungen für <a href=\"options-general.php?"
-"page=QWA_quickwhatsapp\">Quick WhatsApp Administration</a>"
+msgid "With Simple Webchat you can quickly add a WhatsApp Button into your Website. Settings for <a href=\"options-general.php?page=QWA_quickwhatsapp\">Simple Webchat</a>"
+msgstr "Mit Simple Webchat können Sie schnell einen WhatsApp-Button in Ihre Website einfügen. Einstellungen für <a href=\"options-general.php?page=QWA_quickwhatsapp\">Simple Webchat</a>"
 
 #. Author of the plugin/theme
 msgid "Eric-Oliver Mächler"

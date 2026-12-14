@@ -2,12 +2,12 @@
 /*
 Plugin Name: Simple Webchat
 Plugin URI: http://www.chefblogger.me
-Description: With Simple Webchat you can quickly add a WhatsApp Button into your Website. Settings for <a href="options-general.php?page=QWA_quickwhatsapp">Simple Webchat Administration</a>
-Version: 3.6.2
+Description: With Simple Webchat you can quickly add a WhatsApp Button into your Website. Settings for <a href="options-general.php?page=QWA_quickwhatsapp">Simple Webchat</a>
+Version: 3.6.3
 Author: Eric-Oliver Mächler
 Author URI: http://www.ericmaechler.com
 Requires at least: 4.0
-Tested up to: 7.1
+Tested up to: 7.2
 Text Domain: quick-whatsapp
 Domain Path: /languages
 */
@@ -39,7 +39,7 @@ if ($quickwhatsapp_anzeige == '') {
 	function whatsapp_admin_notice__error()
 	{
 		$class = 'notice notice-error';
-		$message = __("Please finish installing the Simple Webchat plugin. To do this, go to Simple Webchat Administration", 'quick-whatsapp');
+		$message = __("To finish setting up Simple Webchat, enter your mobile number under Settings → Simple Webchat.", 'quick-whatsapp');
 
 		printf('<div class="%1$s"><p>%2$s</p></div>', esc_attr($class), esc_html($message));
 	}
@@ -103,3 +103,40 @@ if ($quickwhatsapps_floatingbutton_status == 'an') {
 } else {
 }
 /* ----------------------------------------------------------------------------------------------------------------------- */
+
+function quickwhatsapp_send_url($params, $use_app = false)
+{
+	$endpoint = wp_is_mobile() ? 'https://api.whatsapp.com/send' : 'https://web.whatsapp.com/send';
+	if ($use_app) {
+		$endpoint = 'whatsapp://send';
+	}
+
+	return $endpoint . '?' . http_build_query($params, '', '&', PHP_QUERY_RFC3986);
+}
+
+function quickwhatsapp_chat_url()
+{
+	return quickwhatsapp_send_url(array(
+		'phone' => (string) get_option('quickwhatsapp'),
+		'text'  => (string) get_option('quickwhatsapps_greetings'),
+	));
+}
+
+function quickwhatsapp_button_image($type)
+{
+	$option = 'share' === $type ? 'quickwhatsappsharebutton' : 'quickwhatsappbutton';
+	$src = esc_url(get_option($option), array('http', 'https'));
+	if ('' === $src) {
+		$styles = array(1 => '.jpg', 2 => '-clear.png', 3 => '-flat.png', 4 => '-creativ.png');
+		$suffix = $styles[get_option('quickwhatsappbutton_style')] ?? $styles[1];
+		$src = esc_url(plugins_url('images/whatsapp-' . $type . $suffix, __FILE__));
+	}
+
+	return '<img src="' . $src . '">';
+}
+
+function quickwhatsapp_css_offset($value)
+{
+	$value = trim((string) $value);
+	return preg_match('/\A(?:0|[+-]?(?:\d+|\d*\.\d+)(?:px|%))\z/i', $value) ? $value : 'auto';
+}

@@ -1,101 +1,16 @@
 <?php
-/*
-Dieser Code regelt die Sharing-Shortcode funktion
-*/
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
+function quickwhatsapp_share_button( $use_app = false ) {
+	$title = html_entity_decode( wp_strip_all_tags( get_the_title( get_the_ID() ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text = 'Interessanter Link: ' . $title . ' ' . get_permalink();
+	$url = quickwhatsapp_send_url( array( 'text' => $text ), $use_app );
+	$protocols = $use_app ? array( 'whatsapp' ) : array( 'https' );
+
+	return '<a href="' . esc_url( $url, $protocols ) . '">' . quickwhatsapp_button_image( 'share' ) . '</a>';
+}
 
 function quickwhatsapp_shortcode2() {
-
-$quickwhatsappsharing = get_option('quickwhatsappsharing');
-$quickwhatsappsharebutton = get_option('quickwhatsappsharebutton');
-$quickwhatsappbutton_style_show = get_option('quickwhatsappbutton_style');
-
-//permalink
-	$quickwhatsappsharing_link = get_permalink();
-	$post_id = get_the_ID();
-	$quickwhatsappsharing_titel0 = get_the_title( $post_id );
-	
-	$quickwhatsappsharing_titel = str_replace("%20"," ",$quickwhatsappsharing_titel0);
-
-if ($quickwhatsappsharebutton == '')
-			{
-					
-					/* ######################### bilder design auswählen #################### */
-					if ($quickwhatsappbutton_style_show == '' or $quickwhatsappbutton_style_show == '1')
-						  {
-							$quickwhatsappsharing_button_img = '<img src="' . plugins_url( 'images/whatsapp-share.jpg', __FILE__ ) . '" > ';
-						  }
-					  elseif ($quickwhatsappbutton_style_show == '2')
-						  {
-							  $quickwhatsappsharing_button_img = '<img src="' . plugins_url( 'images/whatsapp-share-clear.png', __FILE__ ) . '" > ';
-							}
-					elseif ($quickwhatsappbutton_style_show == '3')
-						  {
-							  $quickwhatsappsharing_button_img = '<img src="' . plugins_url( 'images/whatsapp-share-flat.png', __FILE__ ) . '" > ';
-							}
-					elseif ($quickwhatsappbutton_style_show == '4')
-						  {
-							  $quickwhatsappsharing_button_img = '<img src="' . plugins_url( 'images/whatsapp-share-creativ.png', __FILE__ ) . '" > ';
-							}
-	
-					  else
-						  {
-							  //bei Error Standard Design
-							  $quickwhatsappsharing_button_img = '<img src="' . plugins_url( 'images/whatsapp-share.jpg', __FILE__ ) . '" > ';
-							  
-						  }
-	
-	
-					
-	
-if (wp_is_mobile())
-{
- //header('Location: https://api.whatsapp.com/send?phone=YOURNUMBER&text=YOURTEXT');
- //OR
- //echo "api.whatsapp.com/send?phone=YOURNUMBER&text=YOURTEXT";
-$quickwhatsappsharing_button = "<a href='https://api.whatsapp.com/send?text=Interessanter%20Link:%20$quickwhatsappsharing_titel%20$quickwhatsappsharing_link'>$quickwhatsappsharing_button_img</a>";
-}
-// all others
-else {
- //header('Location: https://web.whatsapp.com/send?phone=YOURNUMBER&text=YOURTEXT');
- //OR
- //echo "https://web.whatsapp.com/send?phone=YOURNUMBER&text=YOURTEXT";
-$quickwhatsappsharing_button = "<a href='https://web.whatsapp.com/send?text=Interessanter%20Link:%20$quickwhatsappsharing_titel%20$quickwhatsappsharing_link'>$quickwhatsappsharing_button_img</a>";
-}
-	/* ###################################### */	
-	
-			}
-			else
-			{
-					
-				
-if (wp_is_mobile())
-{
- //header('Location: https://api.whatsapp.com/send?phone=YOURNUMBER&text=YOURTEXT');
- //OR
- //echo "api.whatsapp.com/send?phone=YOURNUMBER&text=YOURTEXT";
-$quickwhatsappsharing_button_img = "<img src='$quickwhatsappsharebutton'>";
-$quickwhatsappsharing_button = "<a href='https://api.whatsapp.com/send?text=Interessanter%20Link:%20$quickwhatsappsharing_titel%20$quickwhatsappsharing_link'>$quickwhatsappsharing_button_img</a>";
-}
-// all others
-else {
- //header('Location: https://web.whatsapp.com/send?phone=YOURNUMBER&text=YOURTEXT');
- //OR
- //echo "https://web.whatsapp.com/send?phone=YOURNUMBER&text=YOURTEXT";
-$quickwhatsappsharing_button_img = "<img src='$quickwhatsappsharebutton'>";
-$quickwhatsappsharing_button = "<a href='https://web.whatsapp.com/send?text=Interessanter%20Link:%20$quickwhatsappsharing_titel%20$quickwhatsappsharing_link'>$quickwhatsappsharing_button_img</a>";
-}
-	/* ###################################### */
-			}
-			
-			
-
-return "
-$quickwhatsappsharing_button
-";
-
+	return "\n" . quickwhatsapp_share_button() . "\n";
 }
 add_shortcode( 'quickwhatsapp_share', 'quickwhatsapp_shortcode2' );
-
-
-
-?>

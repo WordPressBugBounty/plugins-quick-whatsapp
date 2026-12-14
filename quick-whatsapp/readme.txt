@@ -2,10 +2,10 @@
 Contributors: Annubis
 Donate link: http://www.chefblogger.me
 Tags: whatsapp, share, chat, social media, contact
-Version: 3.6.2
-Stable tag: 3.6.2
+Version: 3.6.3
+Stable tag: 3.6.3
 Requires at least: 4.0
-Tested up to: 7.1
+Tested up to: 7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Ermöglicht es Webseitenbesuchern, Sie direkt über WhatsApp zu kontaktieren.
 == Description ==
 Improve your Customer Journey with a WhatsApp Chat Button. Allow your Customer to contact you with whatsapp and allow your customer to share your Site with WhatsApp
 
-Mit Quick WhatsApp bindet man schnell ein WhatsApp Chat Button ein und man kann ebenfalls einen WhatsApp Share Button einbinden und die Seite über WhatsApp teilen
+Mit Simple Webchat bindet man schnell ein WhatsApp Chat Button ein und man kann ebenfalls einen WhatsApp Share Button einbinden und die Seite über WhatsApp teilen
 
 = Features =
 Folgende Features sind bereits verfügbar
@@ -63,7 +63,7 @@ fertig
   
 == Frequently Asked Questions ==
   = Wie kann ich das Design austauschen? =
-  Im Administrations Menu des Plugins gibts ein Feld genannt "Quick WhatsApp Button Design Auswahl". Da kann man zwischen den verschiedenen Designvorlagen eines auswählen.
+  Unter Einstellungen → Simple Webchat kannst du eines der vier Button-Designs auswählen.
   = Wie merke ich, ob es eine neue Version des Plugins gibt? =
   Dann wird man im Plugin Ordner deiner WP Installation auf die Upgrade-M&ouml;glichkeit aufmerksam gemacht.
   = Was muss ich tun, wenn ich ein Bug bemerke? =
@@ -72,7 +72,14 @@ fertig
 == Upgrade Notice ==
 
 == Changelog ==
-  = v3.6 (09/05/2026) =
+  = v3.6.3 (12/14/2026) =
+  * Secured settings and reset actions, and improved input validation.
+  * Updated the Simple Webchat settings page and translations.
+  * Fixed special characters in WhatsApp links and extra spacing in WooCommerce.
+  * Improved floating button loading.
+  * Automatic sharing now defaults to off. Saved preferences and shortcodes are unchanged.
+
+  = v3.6.2 (09/05/2026) =
   * debug
   = v3.6 (12/12/2024) =
   * update to new wp version
